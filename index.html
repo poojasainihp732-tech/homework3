@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas FizzBuzz</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    color: white;
+    background: linear-gradient(#092b20, #145b35);
+}
+h1 {
+    color: #ffd700;
+    font-size: 38px;
+    margin: 20px 10px 8px;
+    text-shadow: 2px 2px 4px black;
+}
+.subtitle {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+.controls {
+    background: white;
+    color: #222;
+    padding: 15px;
+    margin: 15px auto;
+    width: 90%;
+    max-width: 850px;
+    border-radius: 12px;
+}
+.controls label {
+    display: inline-block;
+    margin: 7px;
+    font-weight: bold;
+}
+.controls input {
+    width: 75px;
+    padding: 8px;
+    border: 2px solid #16834b;
+    border-radius: 6px;
+}
+button {
+    padding: 10px 20px;
+    margin: 8px;
+    border: none;
+    border-radius: 8px;
+    background: #c90020;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+button:hover {
+    background: #990018;
+}
+.clear-button {
+    background: #16834b;
+}
+.message {
+    min-height: 22px;
+    color: #c90020;
+    font-weight: bold;
+}
+/* Santa and boxes layout */
+.game-layout {
+    display: grid;
+    grid-template-columns: minmax(120px, 1fr) minmax(0, 3fr) minmax(120px, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+}
+.santa img {
+    width: 100%;
+    max-width: 280px;
+    height: 420px;
+    object-fit: contain;
+}
+/* FizzBuzz boxes */
+main {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 8px;
+    padding: 10px;
+}
+.box {
+    min-width: 0;
+    height: 65px;
+    border: 2px solid #ffd700;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    font-weight: bold;
+    box-shadow: 0 3px 6px #000;
+}
+.number {
+    background: white;
+    color: #145b35;
+}
+.fizz {
+    background: #16834b;
+    color: white;
+}
+.buzz {
+    background: #c90020;
+    color: white;
+}
+.fizzbuzz {
+    background: #ffd700;
+    color: #8b0000;
+}
+/* Surprise gift boxes */
+.surprise {
+    background: #ffd700;
+    color: #8b0000;
+    border: 3px dashed red;
+    cursor: pointer;
+    font-size: 25px;
+    animation: sparkle 1s infinite alternate;
+}
+.surprise:hover {
+    transform: scale(1.08);
+}
+@keyframes sparkle {
+    from {
+        box-shadow: 0 0 5px gold;
+    }
+    to {
+        box-shadow: 0 0 18px gold;
+    }
+}
+/* Gift popup */
+.gift-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+.gift-content {
+    background: white;
+    color: #145b35;
+    padding: 25px;
+    border-radius: 20px;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 0 25px gold;
+}
+.gift-content img {
+    width: 100%;
+    height: 260px;
+    object-fit: contain;
+}
+.gift-content h2 {
+    color: #c90020;
+}
+.close-gift {
+    background: #16834b;
+}
+.gift-message {
+    color: #ffd700;
+    font-size: 21px;
+    font-weight: bold;
+    margin: 15px;
+}
+/* TABLET */
+@media (max-width: 1000px) {
+    .game-layout {
+        grid-template-columns: 110px 1fr 110px;
+        gap: 8px;
+        padding: 10px;
+    }
+    main {
+        grid-template-columns: repeat(5, 1fr);
+    }
+    .santa img {
+        max-width: 110px;
+    }
+    .box {
+        height: 60px;
+        font-size: 15px;
+    }
+}
+/* MOBILE */
+@media (max-width: 600px) {
+    header {
+        padding: 12px;
+    }
+    header h1 {
+        font-size: 23px;
+    }
+    .controls {
+        gap: 8px;
+        padding: 12px;
+    }
+    .controls label {
+        font-size: 13px;
+    }
+    .controls input {
+        width: 65px;
+    }
+    .game-layout {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 10px;
+    }
+    .santa img {
+        width: 140px;
+        max-width: 100%;
+    }
+    main {
+        width: 100%;
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+    .box {
+        width: 100%;
+        height: 48px;
+        font-size: 16px;
+    }
+}
+</style>
+</head>
+<body>
+<h1> Christmas FizzBuzz </h1>
+  <p class="gift-message">
+    Find the 5 hidden Christmas gifts!
+  </p>
+<!-- Input controls -->
+<div class="controls">
+    <label>
+        Start:
+        <input type="number" id="start" value="1" min="1">
+    </label>
+    <label>
+        End:
+        <input type="number" id="end" value="100" min="1">
+    </label>
+    <label>
+        Fizz:
+        <input type="number" id="fizz" value="3" min="1">
+    </label>
+    <label>
+        Buzz:
+        <input type="number" id="buzz" value="5" min="1">
+    </label>
+    <br>
+    <button onclick="generate()"> Generate</button>
+    <button class="clear-button" onclick="clearAll()">
+        Clear All
+    </button>
+    <p class="message" id="message"></p>
+</div>
+<!-- Santa pictures and FizzBuzz boxes -->
+<div class="game-layout">
+    <div class="santa">
+        <img src="https://i.pinimg.com/1200x/fe/23/10/fe23102fe574c9af07cc99ce90396eed.jpg" alt="Santa Claus">
+    </div>
+    <main id="container"></main>
+    <div class="santa">
+        <img src="https://i.pinimg.com/1200x/49/07/52/49075269c61a63193ab88a5bbf224d9b.jpg" alt="Santa with Christmas gifts">
+    </div>
+</div>
+<!-- Gift popup -->
+<div class="gift-popup" id="giftPopup">
+    <div class="gift-content">
+        <h2> Congratulations! </h2>
+        <img id="giftImage" src="" alt="Your Christmas gift">
+        <h2 id="giftName"></h2>
+        <p>You found a Christmas surprise! </p>
+        <button class="close-gift" onclick="closeGift()">
+            Close
+        </button>
+    </div>
+</div>
+<script>
+// Five different surprise gifts
+const giftImages = [
+    { image: "https://i.pinimg.com/736x/c0/bc/97/c0bc975d00300c0b579f410dfdab63c2.jpg", name: "Teddy Bear" },
+    { image: "https://i.pinimg.com/736x/f8/8a/46/f88a46980f998e0612dfd653980daae7.jpg", name: "iPad" },
+    { image: "https://i.pinimg.com/236x/74/45/5d/74455d7bd8b22b0cfec9e834875b6a5a.jpg", name: "Christmas Cake" },
+    { image: "https://i.pinimg.com/1200x/ef/f4/17/eff41710d0772a6f2fc1426a5dc654a9.jpg", name: "Cute Doll" },
+    { image: "https://i.pinimg.com/736x/68/4a/9c/684a9c3ef856d940f4019e59b32af4f2.jpg", name: "Shoes" }
+];
+// Generate FizzBuzz boxes
+function generate() {
+    const start = Number(document.getElementById("start").value);
+    const end = Number(document.getElementById("end").value);
+    const fizz = Number(document.getElementById("fizz").value);
+    const buzz = Number(document.getElementById("buzz").value);
+    const container = document.getElementById("container");
+    const message = document.getElementById("message");
+    container.innerHTML = "";
+    message.innerText = "";
+    closeGift();
+    // Validate inputs
+    if (
+        !Number.isInteger(start) ||
+        !Number.isInteger(end) ||
+        !Number.isInteger(fizz) ||
+        !Number.isInteger(buzz) ||
+        start < 1 ||
+        end < start ||
+        fizz < 1 ||
+        buzz < 1 ||
+        end - start + 1 > 100
+    ) {
+        message.innerText =
+            "Please enter valid numbers. Maximum 100 boxes.";
+        return;
+    }
+    // At least 5 numbers are needed
+    if (end - start + 1 < 5) {
+        message.innerText =
+            "Please select at least 5 numbers for gifts.";
+        return;
+    }
+    // Choose 5 different random gift numbers
+    let gifts = [];
+    while (gifts.length < 5) {
+        let randomNumber =
+            Math.floor(Math.random() * (end - start + 1)) + start;
+        if (!gifts.includes(randomNumber)) {
+            gifts.push(randomNumber);
+        }
+    }
+    // Create 100 or fewer boxes
+    for (let i = start; i <= end; i++) {
+        const box = document.createElement("div");
+        box.id = "myid" + (i - start + 1);
+        box.classList.add("box");
+        // Surprise gift boxes
+        if (gifts.includes(i)) {
+            box.innerText = "🎁";
+            box.classList.add("surprise");
+            box.onclick = function() {
+                let giftIndex = gifts.indexOf(i);
+                let selectedGift = giftImages[giftIndex];
+                document.getElementById("giftImage").src =
+                    selectedGift.image;
+                document.getElementById("giftName").innerText =
+                    selectedGift.name;
+                document.getElementById("giftPopup").style.display = "flex";
+                box.innerText = "🎉";
+                box.style.pointerEvents = "none";
+            };
+        }
+        // FizzBuzz conditions
+        else if (i % fizz === 0 && i % buzz === 0) {
+            box.innerText = "FizzBuzz";
+            box.classList.add("fizzbuzz");
+        }
+        else if (i % fizz === 0) {
+            box.innerText = "Fizz";
+            box.classList.add("fizz");
+        }
+        else if (i % buzz === 0) {
+
+            box.innerText = "Buzz";
+            box.classList.add("buzz");
+        }
+        else {
+            box.innerText = i;
+            box.classList.add("number");
+        }
+        container.appendChild(box);
+    }
+}
+// Close gift popup
+function closeGift() {
+    document.getElementById("giftPopup").style.display = "none";
+}
+// Clear all boxes
+function clearAll() {
+    document.getElementById("container").innerHTML = "";
+    document.getElementById("message").innerText = "";
+    closeGift();
+}
+// Automatically update boxes when inputs change
+const inputIds = ["start", "end", "fizz", "buzz"];
+inputIds.forEach(function(id) {
+    document.getElementById(id).addEventListener("input", generate);
+});
+// Generate boxes when website opens
+generate();
+</script>
+</body>
+</html>
